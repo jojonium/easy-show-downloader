@@ -1,6 +1,6 @@
 <script lang="ts">
   import Header from '../../Header.svelte';
-  import { postBulkDownload } from '$lib/api-helpers';
+  import { postBulkDownload } from '#lib/api-helpers.ts';
   import { slide } from 'svelte/transition';
   import Log from '../../Log.svelte';
 
