@@ -1,6 +1,6 @@
 {
   "name": "easy-show-downloader",
-  "packageManager": "yarn@4.18.0",
+  "packageManager": "yarn@4.19.0",
   "version": "4.2.9",
   "scripts": {
     "start": "yarn run server:start",
