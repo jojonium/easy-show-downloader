@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { DataStore } from "$lib/data-store";
+  import type { DataStore } from "#lib/data-store.ts";
   import { flip } from 'svelte/animate';
   import { fly } from 'svelte/transition';
-  import { LINE_HEIGHT } from "$lib/constants";
+  import { LINE_HEIGHT } from "#lib/constants.ts";
 
   export let dataStore: DataStore;
   export let disabled = false;

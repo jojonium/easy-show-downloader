@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { version } from '$app/environment';
-  import { getData, postData, postDownload } from '$lib/api-helpers';
-  import { createDataStore, stringify, toServerFormat, type ClientSideData } from '$lib/data-store';
+  import { version } from '$app/env';
+  import { getData, postData, postDownload } from '#lib/api-helpers.ts';
+  import { createDataStore, stringify, toServerFormat, type ClientSideData } from '#lib/data-store.ts';
   import { blankData } from '@easy-show-downloader/common/src/data';
   import { onMount } from 'svelte';
   import { slide } from 'svelte/transition';
@@ -17,11 +17,11 @@
   let saving = false;
   let downloading = false;
   let regexErrors = false;
-  $: regexErrors = $dataStore.shows.some(s => s.err);
+  $: regexErrors = $dataStore.shows.some((s) => s.err);
 
   // Cache initial data so "Save" button only becomes enabled when something is changed.
-  let anyModified =  false;
-  type Cache = { mediaRoot: string, shows: string, rssUrls: string };
+  let anyModified = false;
+  type Cache = { mediaRoot: string; shows: string; rssUrls: string };
   let cached: Cache = { mediaRoot: '', shows: '', rssUrls: '' };
   const checkModified = (prev: Cache, next: ClientSideData) => {
     const {mediaRoot, shows, rssUrls} = stringify(next);
@@ -30,9 +30,15 @@
   $: anyModified = checkModified(cached, $dataStore);
 
   let saveMessage = 'Save to server';
-  $: saveMessage = saving ? 'Saving...'.padEnd(14, '\u00A0')
-    : regexErrors ? 'Fix errors'.padEnd(14, '\u00A0')
-    : (initialized && anyModified) ? 'Save to server' : '\u00A0\u00A0No changes\u00A0\u00A0';
+
+  $: saveMessage = saving
+    ? ('Saving...').padEnd(14, '\u00A0')
+    : regexErrors
+      ? ('Fix errors').padEnd(14, '\u00A0')
+      : initialized && anyModified
+        ? 'Save to server'
+        : '\u00A0\u00A0No changes\u00A0\u00A0';
+
   let downloadMessage = 'Download new episodes';
   $: downloadMessage = downloading
     ? '\u00A0\u00A0\u00A0\u00A0\u00A0Downloading\u00A0\u00A0\u00A0\u00A0\u00A0'
@@ -85,7 +91,7 @@
   onMount(refreshData);
 </script>
 
-<Header title="Easy Show Downloader"></Header>
+<Header title="Easy Show Downloader" />
 
 <div class="line" style="display: flex;">
     <button 
@@ -127,34 +133,31 @@
   </button>
 </div>
 
-<hr>
+<hr />
 
 <div class="main-content">
-{#if !initialized}
-  <p>Loading data...</p>
-{:else}
-  <div class="line media-root-holder">
+  {#if !initialized}
+    <p>Loading data...</p>
+  {:else}
+    <div class="line media-root-holder">
     <div>Media root:&nbsp;</div> <input 
-      type="text"
-      id="media-root-input"
-      bind:value={$dataStore.mediaRoot}
-      title="Each show will be downloaded to a subfolder in this root directory"
-      disabled={saving || downloading}
-    >
-  </div>
+        type="text"
+        id="media-root-input"
+        bind:value={$dataStore.mediaRoot}
+        title="Each show will be downloaded to a subfolder in this root directory"
+        disabled={saving || downloading}
+      />
+    </div>
 
-  <hr>
+    <hr />
 
   <ShowList dataStore={dataStore} disabled={saving || downloading}/>
 
-  <hr>
+    <hr />
 
   <FeedList dataStore={dataStore} disabled={saving || downloading}/>
-{/if}
+  {/if}
 </div>
 
-<hr>
-
-<div>
-  <Log bind:this={logger} />
-</div>
+<hr />
+<div><Log bind:this={logger} /></div>

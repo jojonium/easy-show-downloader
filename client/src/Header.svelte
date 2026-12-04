@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { version } from '$app/environment';
+  import { version } from '$app/env';
   const viteMode = import.meta.env.MODE;
   export let title: string;
 </script>
@@ -16,4 +16,4 @@
   </h1>
 </header>
 
-<hr>
+<hr />
